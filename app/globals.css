@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300;1,9..40,400&family=Syne:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-geist: 'DM Sans', system-ui, sans-serif;
+  --font-clash: 'Syne', sans-serif;
+
+  /* Light mode */
+  --surface: 0 0% 98%;
+  --surface-raised: 0 0% 100%;
+  --surface-overlay: 0 0% 96%;
+  --accent: 220 90% 54%;
+  --accent-hover: 220 90% 48%;
+  --accent-muted: 220 90% 54% / 0.1;
+  --text-primary: 220 15% 10%;
+  --text-secondary: 220 10% 35%;
+  --text-muted: 220 8% 58%;
+  --border: 220 12% 90%;
+  --border-strong: 220 12% 78%;
+  --shadow: 220 30% 10%;
+}
+
+.dark {
+  --surface: 220 15% 8%;
+  --surface-raised: 220 14% 11%;
+  --surface-overlay: 220 13% 14%;
+  --accent: 220 90% 62%;
+  --accent-hover: 220 90% 68%;
+  --accent-muted: 220 90% 62% / 0.12;
+  --text-primary: 220 15% 96%;
+  --text-secondary: 220 10% 68%;
+  --text-muted: 220 8% 45%;
+  --border: 220 12% 18%;
+  --border-strong: 220 12% 26%;
+  --shadow: 220 30% 2%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-geist);
+  background-color: hsl(var(--surface));
+  color: hsl(var(--text-primary));
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border-strong));
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--text-muted));
+}
+
+/* Selection */
+::selection {
+  background: hsl(var(--accent) / 0.2);
+  color: hsl(var(--text-primary));
+}
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid hsl(var(--accent));
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Shimmer skeleton */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--surface-overlay)) 25%,
+    hsl(var(--border)) 50%,
+    hsl(var(--surface-overlay)) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s ease-in-out infinite;
+}
+
+/* Smooth image loading */
+img {
+  transition: opacity 0.3s ease;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(
+    135deg,
+    hsl(var(--accent)) 0%,
+    hsl(220, 70%, 70%) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Page transition wrapper */
+.page-wrapper {
+  animation: slideUp 0.4s ease-out;
+}
+
+/* Card hover state */
+.car-card {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.2s ease;
+}
+
+.car-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Range input custom styling */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: hsl(var(--border));
+  border-radius: 2px;
+  outline: none;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: hsl(var(--accent));
+  cursor: pointer;
+  border: 2px solid hsl(var(--surface-raised));
+  box-shadow: 0 1px 4px hsl(var(--shadow) / 0.2);
+  transition: transform 0.15s ease;
+}
+
+input[type='range']::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+/* Noise texture overlay for depth */
+.noise-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  border-radius: inherit;
+}
